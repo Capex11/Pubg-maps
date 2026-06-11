@@ -12,7 +12,7 @@ const MAPS = {
     vikendi: { id: 'vikendi', name: 'Vikendi', subdomains: ['0', '1', '2', '3'] },
 };
 
-const API_BASE = 'https://corsproxy.io/?https://api-v3.pubgmap.io';
+const API_BASE = '.';
 const MAPDATA_VERSION = 'v2';
 
 // Tile host template. {s} is replaced by Leaflet with a subdomain; {prefix} is
@@ -56,7 +56,7 @@ async function fetchArrayBuffer(url, errorMessage) {
  * Fetch map configuration data from the API.
  */
 async function fetchMapConfig(mapId) {
-    const url = `${API_BASE}/mapdata/versions/${MAPDATA_VERSION}/maps/${mapId}.json`;
+    const url = `${API_BASE}/api/versions/${MAPDATA_VERSION}/maps/${mapId}.json`;
     return fetchJson(url, 'Failed to fetch map config');
 }
 
@@ -64,7 +64,7 @@ async function fetchMapConfig(mapId) {
  * Fetch layer data for a map.
  */
 async function fetchLayerData(mapId, layerFile) {
-    const url = `${API_BASE}/mapdata/versions/${MAPDATA_VERSION}/layers/${mapId}/${layerFile}`;
+    const url = `${API_BASE}/api/versions/${MAPDATA_VERSION}/layers/${mapId}/${layerFile}`;
     return fetchArrayBuffer(url, 'Failed to fetch layer data');
 }
 
@@ -72,6 +72,6 @@ async function fetchLayerData(mapId, layerFile) {
  * Fetch translations.
  */
 async function fetchTranslations(locale = 'en') {
-    const url = `${API_BASE}/locales/${locale}/translation.json`;
+    const url = `${API_BASE}/api/locales/${locale}/translation.json`;
     return fetchJson(url, 'Failed to fetch translations');
 }
