@@ -13,18 +13,16 @@ A fast, browser-based interactive map viewer for PlayerUnknown's Battlegrounds (
 
 ## 🚀 Quick Start
 
-You only need Node.js installed to run the local development proxy (which prevents CORS issues with PUBG's APIs).
+You don't even need a local server or Node.js anymore! The application fetches API data directly through a CORS proxy.
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Start the local server:**
+1. **Open the map:**
+   Simply open `index.html` in your browser.
+   
+2. **(Optional) Local Server:**
+   If you still want to run it via the included dev server:
    ```bash
    npm start
    ```
-   *(Alternatively, Windows users can simply double-click `start.bat`!)*
 
 3. **Open your browser:**
    Navigate to [http://localhost:8080](http://localhost:8080) to view the map.
